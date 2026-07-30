@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Luna AI — Operating System for Builders</title>
+<link rel="icon" type="image/png" href="/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-dark.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.2/marked.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mermaid/10.9.0/mermaid.min.js"></script>
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<div class="ambient"></div>
+<div id="app">
+
+  <!-- SIDEBAR -->
+  <aside id="sidebar">
+    <div class="resize-handle" id="resizeHandle"></div>
+    <div class="sidebar-inner">
+      <div class="brand-row" onclick="goPage('home')">
+        <div class="luna-orb-wrap">
+          <img src="/logo.png" alt="Luna Logo" class="luna-orb-img">
+        </div>
+        <div class="hide-on-collapse">
+          <div class="brand-name">Luna AI</div>
+          <div class="brand-sub">Operating System</div>
+        </div>
+        <button class="collapse-btn hide-on-collapse" id="collapseBtn" title="Collapse sidebar" aria-label="Collapse sidebar">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M15 6L9 12L15 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+
+      <button class="new-chat-btn" onclick="createNewChat()">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M12 5V19M5 12H19" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+        <span class="hide-on-collapse">New Chat</span>
+      </button>
+
+      <div class="search-box hide-on-collapse" onclick="openCmdK()">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"/><path d="M21 21L16.65 16.65" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <input placeholder="Search conversations..." readonly>
+        <span class="kbd">⌘K</span>
+      </div>
+
+      <div class="nav-scroll">
+        <nav class="nav-section">
+          <div class="nav-item" data-page="home" onclick="goPage('home')">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none"><path d="M3 11.5L12 4L21 11.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 10V20H19V10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span class="nav-label">Home</span>
+          </div>
+          <div class="nav-item active" data-page="chat" onclick="goPage('chat')">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none"><path d="M21 11.5C21 16.19 16.97 20 12 20C10.68 20 9.42 19.74 8.29 19.26L3 20L4.4 15.85C3.5 14.6 3 13.1 3 11.5C3 6.81 7.03 3 12 3C16.97 3 21 6.81 21 11.5Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+            <span class="nav-label">Chat</span>
+          </div>
+          <div class="nav-item" data-page="canvas" onclick="goPage('canvas')">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none"><rect x="3" y="4" width="18" height="16" rx="2" stroke="currentColor" stroke-width="2"/><path d="M3 9H21M9 9V20" stroke="currentColor" stroke-width="2"/></svg>
+            <span class="nav-label">Canvas</span>
+          </div>
+          <div class="nav-item" data-page="research" onclick="goPage('research')">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"/><path d="M21 21L16.65 16.65" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            <span class="nav-label">Research</span>
+          </div>
+          <div class="nav-item" data-page="artifacts" onclick="goPage('artifacts')">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none"><rect x="4" y="4" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="2"/><rect x="13" y="4" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="2"/><rect x="4" y="13" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="2"/><rect x="13" y="13" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="2"/></svg>
+            <span class="nav-label">Artifacts</span>
+          </div>
+          <div class="nav-item" data-page="memory" onclick="goPage('memory')">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none"><path d="M12 3C7.5 3 5 6 5 9.5C5 12 6.2 13.3 7 14.5C7.6 15.4 8 16 8 17.5V19H16V17.5C16 16 16.4 15.4 17 14.5C17.8 13.3 19 12 19 9.5C19 6 16.5 3 12 3Z" stroke="currentColor" stroke-width="2"/><path d="M9 22H15" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            <span class="nav-label">Memory</span>
+          </div>
+          <div class="nav-item" data-page="files" onclick="goPage('files')">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none"><path d="M3 7C3 5.9 3.9 5 5 5H9L11 7H19C20.1 7 21 7.9 21 9V17C21 18.1 20.1 19 19 19H5C3.9 19 3 18.1 3 17V7Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+            <span class="nav-label">Files</span>
+          </div>
+          <div class="nav-item" data-page="terminal" onclick="goPage('terminal')">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none"><rect x="3" y="4" width="18" height="16" rx="2" stroke="currentColor" stroke-width="2"/><path d="M7 9L11 12.5L7 16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M13 16H17" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            <span class="nav-label">Terminal</span>
+          </div>
+          <div class="nav-item" data-page="browser" onclick="goPage('browser')">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"/><path d="M3 12H21M12 3C14.5 5.7 15.8 8.8 15.8 12C15.8 15.2 14.5 18.3 12 21C9.5 18.3 8.2 15.2 8.2 12C8.2 8.8 9.5 5.7 12 3Z" stroke="currentColor" stroke-width="2"/></svg>
+            <span class="nav-label">Browser</span>
+          </div>
+        </nav>
+
+        <div class="nav-section hide-on-collapse">
+          <div class="nav-section-title">Conversations</div>
+          <div id="sidebarChatList"></div>
+        </div>
+
+        <div class="nav-section hide-on-collapse">
+          <div class="nav-section-title">AI Agents</div>
+          <div class="agent-chip"><span class="agent-dot" style="color:#3B82F6;background:#3B82F6;"></span>Code Agent</div>
+          <div class="agent-chip"><span class="agent-dot" style="color:#22C55E;background:#22C55E;"></span>Security Agent</div>
+          <div class="agent-chip"><span class="agent-dot" style="color:#6366F1;background:#6366F1;"></span>Research Agent</div>
+        </div>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="nav-item" data-page="settings" onclick="goPage('settings')" style="margin-bottom:6px;">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="2"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-2 2 2 2 0 01-2-2v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83 0 2 2 0 010-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 01-2-2 2 2 0 012-2h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 010-2.83 2 2 0 012.83 0l.06.06a1.65 1.65 0 001.82.33H9a1.65 1.65 0 001-1.51V3a2 2 0 012-2 2 2 0 012 2v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 0 2 2 0 010 2.83l-.06.06a1.65 1.65 0 00-.33 1.82V9a1.65 1.65 0 001.51 1H21a2 2 0 012 2 2 2 0 01-2 2h-.09a1.65 1.65 0 00-1.51 1z" stroke="currentColor" stroke-width="2"/></svg>
+          <span class="nav-label">Settings & API Keys</span>
+        </div>
+        <div class="profile-card hide-on-collapse" onclick="goPage('settings')">
+          <img src="/logo.png" alt="Avatar" class="avatar-img">
+          <div>
+            <div class="profile-name">Arunachalam</div>
+            <div class="profile-plan">Luna OS · 18 Providers</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- MAIN COLUMN -->
+  <main id="main-col">
+    <!-- Header -->
+    <header id="header">
+      <button class="icon-btn menu-toggle-mobile" onclick="toggleMobileSidebar()">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M4 6H20M4 12H20M4 18H20" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+
+      <span class="page-title" id="pageTitle">Chat</span>
+      <div class="header-divider"></div>
+
+      <!-- Model Selector Dropdown -->
+      <button class="dropdown-btn" id="modelSelectBtn" onclick="toggleModelMenu(this)">
+        <span class="model-dot"></span>
+        <span id="currentModelLabel">Auto Router (Smart Engine)</span>
+        <svg class="chev" viewBox="0 0 24 24" fill="none"><path d="M6 9L12 15L18 9" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+
+      <div class="memory-pill">
+        <div class="mem-ring"></div>
+        <span>Memory Active</span>
+      </div>
+
+      <div class="header-spacer"></div>
+
+      <button class="icon-btn" onclick="toggleRightPanel()" title="Toggle Side Panel">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><rect x="4" y="4" width="16" height="16" rx="2" stroke="currentColor" stroke-width="1.8"/><path d="M14 4V20" stroke="currentColor" stroke-width="1.8"/></svg>
+      </button>
+    </header>
+
+    <!-- CONTENT AREA -->
+    <div id="content-wrap">
+      <!-- CHAT PAGE -->
+      <div class="page active" id="page-chat">
+        <div id="chat-scroll"></div>
+
+        <div id="input-area">
+          <div class="input-shell">
+            <div class="file-chips" id="fileChips"></div>
+            <div class="input-box" id="inputBox">
+              <textarea id="composer" placeholder="Ask Luna anything — code, systems, research..." rows="1" oninput="autoGrow(this); refreshSend();" onkeydown="handleComposerKey(event)"></textarea>
+              <div class="input-toolbar">
+                <!-- Plugin Plus (+) Menu Button -->
+                <div style="position:relative;">
+                  <button class="tbtn" id="pluginPlusBtn" title="Plugins & Tools" onclick="event.stopPropagation(); togglePluginMenu();">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none"><path d="M12 5V19M5 12H19" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+                  </button>
+                  <div class="menu-pop" id="pluginMenu" style="bottom: 42px; left: 0; min-width: 210px;">
+                    <div class="menu-section-label">Luna Plugins & Tools</div>
+                    <div class="menu-item" onclick="usePluginTool('canvas')">
+                      <svg width="15" height="15" viewBox="0 0 24 24" fill="none"><rect x="3" y="4" width="18" height="16" rx="2" stroke="currentColor" stroke-width="1.8"/></svg>
+                      Real-time Code Canvas
+                    </div>
+                    <div class="menu-item" onclick="usePluginTool('research')">
+                      <svg width="15" height="15" viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="1.8"/><path d="M21 21L16.65 16.65" stroke="currentColor" stroke-width="1.8"/></svg>
+                      Deep Web Research
+                    </div>
+                    <div class="menu-item" onclick="usePluginTool('terminal')">
+                      <svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M7 9L11 12.5L7 16" stroke="currentColor" stroke-width="1.8"/><path d="M13 16H17" stroke="currentColor" stroke-width="1.8"/></svg>
+                      Interactive Terminal
+                    </div>
+                    <div class="menu-item" onclick="usePluginTool('browser')">
+                      <svg width="15" height="15" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"/></svg>
+                      Web Page Reader
+                    </div>
+                    <div class="menu-item" onclick="usePluginTool('artifacts')">
+                      <svg width="15" height="15" viewBox="0 0 24 24" fill="none"><rect x="4" y="4" width="7" height="7" rx="1" stroke="currentColor" stroke-width="1.8"/></svg>
+                      Artifacts & Code Snippets
+                    </div>
+                  </div>
+                </div>
+
+                <button class="tbtn" title="Attach file" onclick="document.getElementById('fileInput').click()">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none"><rect x="3" y="4" width="18" height="16" rx="2" stroke="currentColor" stroke-width="1.8"/><path d="M4 17L9 12L12 15L16 11L20 15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+                </button>
+                <input type="file" id="fileInput" style="display:none;" onchange="handleFileUpload(this)">
+
+                <button class="tbtn" id="micBtn" title="Voice input" onclick="toggleMic()">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none"><rect x="9" y="3" width="6" height="11" rx="3" stroke="currentColor" stroke-width="1.8"/><path d="M5 11C5 14.9 8.1 18 12 18C15.9 18 19 14.9 19 11" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M12 18V21" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+                </button>
+
+                <div class="tb-spacer"></div>
+
+                <button class="send-btn" id="sendBtn" disabled onclick="sendMessage()" title="Send">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M5 12H19M19 12L13 6M19 12L13 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </button>
+              </div>
+            </div>
+            <div class="input-hint">Luna AI connected to 18 Provider API backends · Press Enter to send</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- HOME PAGE -->
+      <div class="page" id="page-home">
+        <div class="page-scroll"><div class="page-inner">
+          <div class="dash-greet">Good day, Arunachalam.</div>
+          <div class="dash-sub">Luna AI Operating System is ready across 18 provider backends.</div>
+          <div class="quick-grid">
+            <div class="quick-card" onclick="createNewChat()">
+              <div class="quick-ic" style="background:var(--primary-dim); color:var(--primary);"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 5V19M5 12H19" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></div>
+              <div class="qt">New Chat</div><div class="qs">Start fresh AI conversation</div>
+            </div>
+            <div class="quick-card" onclick="goPage('terminal')">
+              <div class="quick-ic" style="background:var(--accent-dim); color:var(--accent);"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M7 9L11 12.5L7 16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M13 16H17" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></div>
+              <div class="qt">Open Terminal</div><div class="qs">Real interactive shell</div>
+            </div>
+            <div class="quick-card" onclick="goPage('settings')">
+              <div class="quick-ic" style="background:rgba(99,102,241,0.15); color:var(--secondary);"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="2"/></svg></div>
+              <div class="qt">API Keys</div><div class="qs">Configure 18 Providers</div>
+            </div>
+            <div class="quick-card" onclick="goPage('canvas')">
+              <div class="quick-ic" style="background:rgba(245,158,11,0.15); color:var(--warning);"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><rect x="3" y="4" width="18" height="16" rx="2" stroke="currentColor" stroke-width="2"/></svg></div>
+              <div class="qt">Live Canvas</div><div class="qs">Code & preview workspace</div>
+            </div>
+          </div>
+
+          <div class="section-head"><h3>Suggested AI Tasks</h3></div>
+          <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:12px;">
+            <div class="suggest-card" onclick="goPage('chat'); useSuggestion('Write a clean async WebSocket client in Python.')"><div class="s-title">Build WebSocket Client</div><div class="s-sub">Async Python implementation</div></div>
+            <div class="suggest-card" onclick="goPage('chat'); useSuggestion('Audit my backend REST APIs for security vulnerabilities and rate limits.')"><div class="s-title">Security Audit</div><div class="s-sub">API rate limits & auth</div></div>
+            <div class="suggest-card" onclick="goPage('chat'); useSuggestion('Compare NVIDIA Nemotron 70B vs DeepSeek R1 for reasoning.')"><div class="s-title">NVIDIA & Reasoning</div><div class="s-sub">Nemotron vs DeepSeek</div></div>
+          </div>
+        </div></div>
+      </div>
+
+      <!-- CANVAS PAGE -->
+      <div class="page" id="page-canvas">
+        <div class="canvas-split">
+          <div class="canvas-pane">
+            <div class="canvas-toolbar">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" style="color:var(--accent)"><rect x="3" y="4" width="18" height="16" rx="2" stroke="currentColor" stroke-width="1.8"/></svg>
+              <span>live_editor.js</span>
+              <div class="cta-r">
+                <button class="tbtn" style="width:26px;height:26px;" onclick="runCanvasCode()" title="Run Code"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M5 3L19 12L5 21V3Z" fill="currentColor"/></svg></button>
+              </div>
+            </div>
+            <textarea id="canvas-editor">// Luna Interactive Canvas Editor
+console.log("Luna OS initialized!");
+document.body.innerHTML = "<h2 style='color:#3B82F6'>Welcome to Luna Live Canvas</h2><p>Editing in real-time...</p>";
+</textarea>
+          </div>
+          <div class="canvas-pane">
+            <div class="canvas-toolbar">Live Preview</div>
+            <iframe class="canvas-preview" id="canvasFrame" style="width:100%; border:none;"></iframe>
+          </div>
+        </div>
+      </div>
+
+      <!-- RESEARCH PAGE -->
+      <div class="page" id="page-research">
+        <div class="page-scroll"><div class="page-inner">
+          <div class="section-head"><h3>Deep Research</h3></div>
+          <div style="display:flex; gap:10px; margin-bottom:24px;">
+            <input class="key-input" id="researchInput" placeholder="Research any topic — Luna will search, read, and synthesize..." />
+            <button class="key-save-btn" onclick="startResearch()">Start Research</button>
+          </div>
+          <div id="researchResults"></div>
+        </div></div>
+      </div>
+
+      <!-- ARTIFACTS PAGE -->
+      <div class="page" id="page-artifacts">
+        <div class="page-scroll"><div class="page-inner">
+          <div class="section-head"><h3>Artifacts</h3></div>
+          <div style="display:grid; grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); gap:16px;" id="artifactGrid"></div>
+        </div></div>
+      </div>
+
+      <!-- MEMORY PAGE -->
+      <div class="page" id="page-memory">
+        <div class="page-scroll"><div class="page-inner">
+          <div class="section-head">
+            <h3>Conversation Memory & Facts</h3>
+            <span class="see-all" onclick="addMemoryFact()">+ Add Fact</span>
+          </div>
+          <div id="memoryGrid" style="display:grid; grid-template-columns:repeat(2,1fr); gap:12px;"></div>
+        </div></div>
+      </div>
+
+      <!-- FILES PAGE -->
+      <div class="page" id="page-files">
+        <div class="page-scroll"><div class="page-inner">
+          <div class="section-head">
+            <h3>Workspace Files</h3>
+            <div style="margin-left:auto; display:flex; gap:8px;">
+              <button class="key-save-btn" style="background:var(--card); border:1px solid var(--border-strong); color:var(--text);" onclick="openSystemFolder()">📂 Open System Folder</button>
+              <button class="key-save-btn" onclick="document.getElementById('fileUploadInput').click()">Upload File</button>
+            </div>
+            <input type="file" id="fileUploadInput" style="display:none;" onchange="handleFileUpload(this)">
+          </div>
+          <div style="display:grid; grid-template-columns:repeat(auto-fill,minmax(160px,1fr)); gap:14px;" id="fileGrid"></div>
+        </div></div>
+      </div>
+
+      <!-- TERMINAL PAGE -->
+      <div class="page" id="page-terminal">
+        <div class="term-window">
+          <div class="term-bar">
+            <div class="term-dot" style="background:#EF4444;"></div>
+            <div class="term-dot" style="background:#F59E0B;"></div>
+            <div class="term-dot" style="background:#22C55E;"></div>
+            <span class="term-title">arunachalam@luna-os: ~/Luna-gpt</span>
+          </div>
+          <div id="term-body"></div>
+          <div id="term-input-row">
+            <span class="term-prompt">➜</span>
+            <span class="term-path">~/Luna-gpt</span>
+            <input id="term-input" autocomplete="off" onkeydown="handleTermKey(event)" placeholder="type shell command...">
+          </div>
+        </div>
+      </div>
+
+      <!-- BROWSER PAGE -->
+      <div class="page" id="page-browser">
+        <div style="display:flex; align-items:center; gap:10px; padding:14px 24px; border-bottom:1px solid var(--border);">
+          <div style="flex:1; background:var(--card); border:1px solid var(--border-strong); border-radius:20px; padding:8px 16px; font-size:13px; display:flex; gap:8px;">
+            <input id="browserUrl" value="https://google.com" style="flex:1;">
+            <button onclick="fetchBrowserUrl()" style="color:var(--primary); font-weight:600;">Go</button>
+          </div>
+        </div>
+        <div id="browserContent" style="flex:1; padding:20px; overflow-y:auto; font-family:'JetBrains Mono',monospace;">
+          Browser preview window active. Type a URL above and press Go.
+        </div>
+      </div>
+
+      <!-- SETTINGS PAGE (API KEYS MANAGER FOR ALL 18 PROVIDERS) -->
+      <div class="page" id="page-settings">
+        <div class="page-scroll"><div class="page-inner">
+          <h2 style="margin-bottom:16px;">Settings & API Keys</h2>
+          <div class="settings-grid">
+            <div class="settings-nav">
+              <div class="s-item active">API Keys (18 Providers)</div>
+              <div class="s-item">Profile</div>
+              <div class="s-item">Appearance</div>
+            </div>
+
+            <div class="settings-panel">
+              <h3 style="margin-bottom:6px;">All Supported API Keys</h3>
+              <p style="font-size:12.5px; color:var(--text-faint); margin-bottom:20px;">Enter your API keys for any or all 18 supported AI providers below (including NVIDIA NIM API). Keys are stored locally in your workspace database.</p>
+
+              <div class="keys-grid" id="keysContainer">
+                <!-- Dynamically rendered 18 Provider API Key Cards -->
+              </div>
+            </div>
+          </div>
+        </div></div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<!-- Model Dropdown Menu Popup -->
+<div class="menu-pop" id="modelMenu">
+  <!-- Dynamic Model List -->
+</div>
+
+<!-- Command Palette Modal -->
+<div class="overlay-bg" id="cmdkOverlay" onclick="if(event.target===this) closeCmdK()">
+  <div class="cmdk">
+    <div class="cmdk-input-row">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" style="color:var(--text-faint)"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"/><path d="M21 21L16.65 16.65" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <input id="cmdkInput" placeholder="Search chats, files, commands..." autocomplete="off">
+      <span class="kbd">esc</span>
+    </div>
+    <div class="cmdk-list">
+      <div class="cmdk-group">Navigate</div>
+      <div class="cmdk-item" onclick="goPage('home'); closeCmdK();">Go to Home</div>
+      <div class="cmdk-item" onclick="goPage('chat'); closeCmdK();">Go to Chat</div>
+      <div class="cmdk-item" onclick="goPage('canvas'); closeCmdK();">Go to Canvas</div>
+      <div class="cmdk-item" onclick="goPage('terminal'); closeCmdK();">Go to Terminal</div>
+      <div class="cmdk-item" onclick="goPage('settings'); closeCmdK();">Go to Settings (API Keys)</div>
+    </div>
+  </div>
+</div>
+
+<div id="toast-wrap"></div>
+
+<script src="/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,33 @@
+{
+  "keys": {
+    "nvidia": "",
+    "gemini": "",
+    "groq": "",
+    "huggingface": "",
+    "openrouter": "",
+    "together": "",
+    "cohere": "",
+    "mistral": "",
+    "anthropic": "",
+    "openai": "",
+    "deepseek": "",
+    "cerebras": "",
+    "sambanova": "",
+    "replicate": "",
+    "ai21": "",
+    "stability": "",
+    "voyage": "",
+    "perplexity": ""
+  },
+  "settings": {
+    "activeProvider": "auto",
+    "activeModel": "auto",
+    "theme": "dark",
+    "responseLength": "balanced",
+    "memoryEnabled": true
+  },
+  "chats": [],
+  "memories": [],
+  "artifacts": [],
+  "files": []
+}
